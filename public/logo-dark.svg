@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 56" fill="none">
+  <g transform="translate(2,2) scale(0.10156)">
+    <rect x="16" y="16" width="480" height="480" rx="108" fill="#0F172A" />
+    <rect x="24" y="24" width="464" height="464" rx="100" stroke="#334155" stroke-width="8" />
+    <polygon points="256,94 400,177 256,260 112,177" fill="#38BDF8" />
+    <polygon points="112,177 256,260 256,426 112,343" fill="#2563EB" />
+    <polygon points="256,260 400,177 400,343 256,426" fill="#F59E0B" />
+    <path d="M292 386V334L334 310V262L376 238V191" stroke="#0F172A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M150 232V326L218 365" stroke="#DBEAFE" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="256,94 400,177 400,343 256,426 112,343 112,177" stroke="#F8FAFC" stroke-width="14" stroke-linejoin="round" />
+    <path d="M112 177L256 260L400 177M256 260V426" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="64" y="38" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="-0.8">
+    BuildSpec<tspan fill="#38BDF8">3D</tspan>
+  </text>
+</svg>

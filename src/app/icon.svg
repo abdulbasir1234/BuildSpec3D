@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#0F172A" />
+  <rect x="24" y="24" width="464" height="464" rx="100" stroke="#1E293B" stroke-width="6" />
+
+  <!-- Subtle architectural grid lines -->
+  <path d="M128 32V480M256 32V480M384 32V480M32 128H480M32 256H480M32 384H480" stroke="#1E293B" stroke-width="2" opacity="0.65" />
+
+  <!-- 3D Isometric Cube: Top Face -->
+  <polygon points="256,94 400,177 256,260 112,177" fill="#38BDF8" />
+  <!-- 3D Isometric Cube: Left Face -->
+  <polygon points="112,177 256,260 256,426 112,343" fill="#2563EB" />
+  <!-- 3D Isometric Cube: Right Face (Safety Amber) -->
+  <polygon points="256,260 400,177 400,343 256,426" fill="#F59E0B" />
+
+  <!-- Architectural framing & stair-step grooves on right amber face -->
+  <path d="M292 386V334L334 310V262L376 238V191" stroke="#0F172A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Drafting square accent on left face -->
+  <path d="M150 232V326L218 365" stroke="#DBEAFE" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Outer crisp wireframe edges -->
+  <polygon points="256,94 400,177 400,343 256,426 112,343 112,177" stroke="#F8FAFC" stroke-width="12" stroke-linejoin="round" />
+  <path d="M112 177L256 260L400 177M256 260V426" stroke="#F8FAFC" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
