@@ -8,15 +8,22 @@ import { calculateRoof, RoofInputs, RoofMode } from "@/lib/engines/roofing";
 
 interface RoofCalculatorProps {
   defaultMode: RoofMode;
+  initialPitchRise?: number;
+  initialInputMode?: "pitch" | "rise-run";
 }
 
-export function RoofCalculator({ defaultMode }: RoofCalculatorProps) {
+export function RoofCalculator({
+  defaultMode,
+  initialPitchRise,
+  initialInputMode,
+}: RoofCalculatorProps) {
+  const startPitch = initialPitchRise ?? 6;
   const [roofStyle, setRoofStyle] = useState<"gable" | "shed">("gable");
   const [inputMode, setInputMode] = useState<"pitch" | "rise-run">(
-    defaultMode === "pitch" ? "rise-run" : "pitch"
+    initialInputMode ?? (defaultMode === "pitch" ? "rise-run" : "pitch")
   );
-  const [pitchRisePer12, setPitchRisePer12] = useState(6);
-  const [riseFt, setRiseFt] = useState(6);
+  const [pitchRisePer12, setPitchRisePer12] = useState(startPitch);
+  const [riseFt, setRiseFt] = useState(startPitch);
   const [runFt, setRunFt] = useState(12);
   const [buildingSpanFt, setBuildingSpanFt] = useState(24);
   const [buildingLengthFt, setBuildingLengthFt] = useState(32);

@@ -58,6 +58,30 @@ export function SiteFooter() {
                   Conduit Fill Calculator
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/electrical/wire-gauge-calculator"
+                  className="hover:text-white transition-colors"
+                >
+                  Wire Gauge Calculator
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/electrical/nec-ampacity-chart"
+                  className="hover:text-white transition-colors"
+                >
+                  NEC Ampacity Chart
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/electrical/generator-size-calculator"
+                  className="hover:text-white transition-colors"
+                >
+                  Generator Size Calculator
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -66,6 +90,11 @@ export function SiteFooter() {
               Standards &amp; Company
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/guides" className="hover:text-white transition-colors">
+                  Engineering Guides
+                </Link>
+              </li>
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   About Us
@@ -90,6 +119,11 @@ export function SiteFooter() {
                 <Link href="/terms" className="hover:text-white transition-colors">
                   Terms of Use
                 </Link>
+              </li>
+              <li>
+                <a href="/llms.txt" className="hover:text-white transition-colors">
+                  AI Reference (llms.txt)
+                </a>
               </li>
             </ul>
           </div>

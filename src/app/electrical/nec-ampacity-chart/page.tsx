@@ -4,9 +4,9 @@ import { AmpacityChartTool } from "@/components/calculators/AmpacityChartTool";
 import { SITE_URL } from "@/data/catalog";
 
 export const metadata: Metadata = {
-  title: "NEC Wire Ampacity Chart (Table 310.16) — Copper & Aluminum 60°C/75°C/90°C",
+  title: "NEC Table 310.16 Wire Ampacity Chart (Cu & Al)",
   description:
-    "Interactive US NEC Table 310.16 wire ampacity chart for copper and aluminum conductors from 14 AWG to 500 kcmil with conduit bundling derating.",
+    "Interactive US NEC Table 310.16 wire ampacity chart for copper and aluminum conductors from 14 AWG to 500 kcmil (60°C/75°C/90°C) with conduit derating.",
   alternates: { canonical: `${SITE_URL}/electrical/nec-ampacity-chart` },
 };
 

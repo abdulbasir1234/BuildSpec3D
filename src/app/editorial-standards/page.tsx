@@ -17,7 +17,8 @@ export default function EditorialStandardsPage() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600">
           Every calculator on BuildSpec3D uses deterministic physics, geometry, and published US
-          reference tables verified before release.
+          reference tables verified before release.{" "}
+          <span className="text-sm text-slate-500">Last reviewed: December 26, 2026.</span>
         </p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-slate-700">
@@ -57,6 +58,35 @@ export default function EditorialStandardsPage() {
               75&deg;C / 90&deg;C), <strong>NEC Chapter 9 Table 4 &amp; Table 5</strong> THHN
               conductor areas and EMT/PVC/RMC raceway areas, and standard <strong>K = 12.9</strong>{" "}
               (copper) / <strong>K = 21.2</strong> (aluminum) resistivity constants for voltage drop.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-slate-900">4. Roofing, Solar &amp; Cost Estimates</h2>
+            <p className="mt-2">
+              Roof pitch conversions use exact trigonometry (<code>atan(rise/12)</code> and{" "}
+              <code>&radic;(1 + (rise/12)&sup2;)</code>) paired with <strong>IRC R905.2.2</strong>{" "}
+              minimum asphalt shingle slopes and <strong>IRC R802</strong> framing conventions.
+              Solar sizing references regional <strong>NREL peak sun-hour</strong> bands with an
+              0.80 DC-to-AC derating factor. Installed cost ranges (such as metal roofing vs.
+              asphalt shingles) are clearly labeled national planning ranges—not live regional
+              contractor quotes.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-slate-900">5. Machine-Readable Reference for AI &amp; Verification</h2>
+            <p className="mt-2">
+              BuildSpec3D publishes plain-text engineering summaries and lookup tables for direct
+              verification and citation at{" "}
+              <a href="/llms.txt" className="font-mono text-blue-600 underline">
+                /llms.txt
+              </a>{" "}
+              and{" "}
+              <a href="/llms-full.txt" className="font-mono text-blue-600 underline">
+                /llms-full.txt
+              </a>
+              .
             </p>
           </section>
 

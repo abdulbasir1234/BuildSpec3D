@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CalculatorShell } from "@/components/common/CalculatorShell";
 import { RoofCalculator } from "@/components/calculators/RoofCalculator";
 import { SITE_URL } from "@/data/catalog";
 
 export const metadata: Metadata = {
-  title: "3D Rafter Length Calculator — Plumb Cut, Birdsmouth & Overhang",
+  title: "3D Rafter Length & Birdsmouth Calculator",
   description:
     "Compute exact common rafter length, ridge deduction, overhang tail, plumb/seat cut miter angles, and 16\"/24\" O.C. lumber quantities with a live 3D roof framing model.",
   alternates: { canonical: `${SITE_URL}/roofing/rafter-length-calculator` },
@@ -36,6 +37,7 @@ export default function RafterLengthPage() {
       category="roofing"
       toolPath="/roofing/rafter-length-calculator"
       codeStandard="IRC R802.4 / AWC"
+      relatedToolPaths={["/stairs/stringer-calculator"]}
       faqs={FAQS}
       guideContent={
         <>
@@ -59,6 +61,16 @@ export default function RafterLengthPage() {
               or circular saw bevel at ridge &amp; heel cut)
             </li>
           </ul>
+          <p>
+            Want a worked 24-ft garage example and IRC R802.10 birdsmouth notch table? Read{" "}
+            <Link
+              href="/guides/how-to-calculate-rafter-length-and-birdsmouth"
+              className="text-blue-600 hover:underline"
+            >
+              How to Calculate Rafter Length &amp; Birdsmouth Cuts
+            </Link>
+            .
+          </p>
         </>
       }
     >
