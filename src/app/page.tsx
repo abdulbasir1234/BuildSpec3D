@@ -18,7 +18,9 @@ import { ToolDirectory } from "@/components/home/ToolDirectory";
 import { HeroShowcase3D } from "@/components/home/HeroShowcase3D";
 
 export const metadata: Metadata = {
-  title: "BuildSpec3D — 3D Construction, Carpentry, Roofing & US NEC Calculators",
+  title: {
+    absolute: "BuildSpec3D — 3D Construction, Roofing & NEC Calculators",
+  },
   description:
     "Free US construction and engineering calculators with live 3D framing models, NEC electrical diagrams, fractional-inch inputs, and printable jobsite cut-sheets.",
   alternates: { canonical: SITE_URL },
@@ -76,11 +78,40 @@ const HOME_FAQS = [
 export default function HomePage() {
   const orgSchema = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "BuildSpec3D",
-    url: SITE_URL,
-    description:
-      "3D residential framing, roofing, concrete, US NEC electrical, and solar sizing calculators.",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "BuildSpec3D",
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon-512.png`,
+        email: "support@buildspec3d.com",
+        publishingPrinciples: `${SITE_URL}/editorial-standards`,
+        description:
+          "Free US construction, carpentry, roofing, concrete, NEC electrical, and solar sizing calculators with interactive 3D framing models.",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "BuildSpec3D",
+        url: SITE_URL,
+        inLanguage: "en-US",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        description:
+          "3D residential framing, roofing, concrete, US NEC electrical, and solar sizing calculators.",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: HOME_FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (

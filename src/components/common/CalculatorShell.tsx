@@ -17,6 +17,8 @@ export interface CalculatorShellProps {
   children: ReactNode;
   guideContent: ReactNode;
   faqs: FaqItem[];
+  lastReviewed?: string;
+  relatedToolPaths?: string[];
 }
 
 export function CalculatorShell({
@@ -28,11 +30,16 @@ export function CalculatorShell({
   children,
   guideContent,
   faqs,
+  lastReviewed = "2026-12-26",
+  relatedToolPaths = [],
 }: CalculatorShellProps) {
   const categoryMeta = CATEGORIES.find((c) => c.id === category)!;
   const siblingTools = TOOLS.filter(
     (t) => t.category === category && t.href !== toolPath
   );
+  const crossCategoryTools = relatedToolPaths
+    .map((href) => TOOLS.find((t) => t.href === href && t.category !== category))
+    .filter((t): t is (typeof TOOLS)[number] => Boolean(t));
 
   const webAppSchema = {
     "@context": "https://schema.org",
@@ -42,6 +49,25 @@ export function CalculatorShell({
     description: subtitle,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
+    inLanguage: "en-US",
+    isAccessibleForFree: true,
+    dateModified: lastReviewed,
+    author: {
+      "@type": "Organization",
+      name: "BuildSpec3D",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "BuildSpec3D",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+      },
+    },
+    about: codeStandard,
+    citation: `${SITE_URL}/editorial-standards`,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -131,6 +157,15 @@ export function CalculatorShell({
                 {title}
               </h1>
               <p className="mt-1 max-w-3xl text-sm text-slate-600 sm:text-base">{subtitle}</p>
+              <p className="mt-2 text-xs text-slate-500">
+                Formula verified against <span className="font-semibold text-slate-700">{codeStandard}</span>{" "}
+                &bull; Last reviewed{" "}
+                <time dateTime={lastReviewed}>{lastReviewed}</time>{" "}
+                &bull;{" "}
+                <Link href="/editorial-standards" className="text-blue-600 hover:underline">
+                  Methodology
+                </Link>
+              </p>
             </div>
             <div className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -196,6 +231,28 @@ export function CalculatorShell({
                 View all {categoryMeta.name} &rarr;
               </Link>
             </div>
+
+            {crossCategoryTools.length > 0 && (
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">
+                  Related Calculators
+                </h2>
+                <div className="mt-3 space-y-2.5">
+                  {crossCategoryTools.map((tool) => (
+                    <Link
+                      key={tool.href}
+                      href={tool.href}
+                      className="block rounded-lg border border-slate-200 p-3 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                    >
+                      <p className="text-sm font-bold text-slate-900">{tool.shortTitle}</p>
+                      <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">
+                        {tool.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 text-xs leading-relaxed text-amber-950">
               <p className="font-bold uppercase tracking-wider text-amber-900">

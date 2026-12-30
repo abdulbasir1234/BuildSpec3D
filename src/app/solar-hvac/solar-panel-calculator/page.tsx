@@ -31,6 +31,12 @@ export default function SolarPanelPage() {
       category="solar-hvac"
       toolPath="/solar-hvac/solar-panel-calculator"
       codeStandard="NREL Peak Sun Hours"
+      relatedToolPaths={[
+        "/roofing/pitch-calculator",
+        "/electrical/watts-to-amps-calculator",
+        "/electrical/wire-gauge-calculator",
+        "/electrical/generator-size-calculator",
+      ]}
       faqs={FAQS}
       guideContent={
         <>
